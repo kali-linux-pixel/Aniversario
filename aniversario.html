@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversario - 14/05/2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #e91e63;
+            --secondary-color: #ff4081;
+            --accent-color: #ff80ab;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --romantic-gradient: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 50%, #ffb6c1 100%);
+            --gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: var(--romantic-gradient);
+            min-height: 100vh;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            animation: float-up 15s infinite linear;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 100px 2rem 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            font-size: 3rem;
+            color: var(--primary-color);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 800px;
+            color: #333;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.3)"/></svg>');
+            background-size: 50px 50px;
+        }
+
+        .hero-content {
+            text-align: center;
+            animation: fadeInUp 2s ease;
+        }
+
+        .couple-names {
+            font-size: 5rem;
+            color: white;
+            margin: 2rem 0;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .anniversary-date {
+            font-size: 2rem;
+            color: var(--gold);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Countdown Section */
+        #countdown {
+            background: white;
+        }
+
+        .countdown-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .countdown-item {
+            background: var(--romantic-gradient);
+            padding: 2rem;
+            border-radius: 20px;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: scale(1);
+            transition: transform 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: scale(1.1);
+        }
+
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .countdown-label {
+            color: white;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Timeline Section */
+        #timeline {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 100%);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--primary-color);
+        }
+
+        .timeline-item {
+            padding: 2rem;
+            position: relative;
+            width: 50%;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+            padding-left: 3rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            top: 2.5rem;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Gallery Section */
+        #gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            background: var(--romantic-gradient);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        /* Love Letter Section */
+        #letter {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 100%);
+        }
+
+        .letter-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            max-width: 700px;
+            position: relative;
+        }
+
+        .letter-container::before {
+            content: '💌';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+        }
+
+        .letter-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            line-height: 2;
+            color: #555;
+            text-align: left;
+        }
+
+        /* Secret Section */
+        #secret {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+        }
+
+        #secret h2 {
+            color: var(--gold);
+        }
+
+        #secret p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .secret-lock {
+            font-size: 5rem;
+            margin: 2rem 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .password-input {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border: 3px solid var(--gold);
+            border-radius: 50px;
+            outline: none;
+            text-align: center;
+            width: 300px;
+            margin: 1rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .password-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .unlock-btn {
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            background: var(--gold);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .unlock-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .secret-content {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        .secret-content.unlocked {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .surprise-message {
+            font-size: 2rem;
+            color: var(--gold);
+            margin: 2rem 0;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Interactive Elements */
+        .click-heart {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            animation: heart-pop 1s ease forwards;
+            z-index: 9999;
+        }
+
+        @keyframes heart-pop {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .music-note {
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .couple-names {
+                font-size: 3rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                text-align: left !important;
+                padding-left: 3rem !important;
+                padding-right: 1rem !important;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 10px;
+            }
+
+            .countdown-container {
+                gap: 1rem;
+            }
+
+            .countdown-item {
+                min-width: 100px;
+                padding: 1rem;
+            }
+
+            .countdown-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Special Button */
+        .special-btn {
+            padding: 1.5rem 3rem;
+            font-size: 1.5rem;
+            background: var(--romantic-gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .special-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Photo Frame */
+        .photo-frame {
+            border: 10px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: rotate(-3deg);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        /* Message Cards */
+        .message-cards {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .message-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+            transition: transform 0.3s ease;
+        }
+
+        .message-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .message-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+        }
+
+        /* Stars Animation */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#countdown">Cuenta Regresiva</a></li>
+            <li><a href="#timeline">Nuestra Historia</a></li>
+            <li><a href="#gallery">Galería</a></li>
+            <li><a href="#letter">Carta de Amor</a></li>
+            <li><a href="#secret">Secreto Especial</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>¡Feliz Aniversario!</h1>
+            <div class="couple-names">Tú & Yo</div>
+            <p>Celebrando otro año más de amor, risas y momentos inolvidables juntos</p>
+            <div class="anniversary-date">🎉 14 de Mayo, 2026 🎉</div>
+            <button class="special-btn" onclick="showSurprise()">¡Haz Click Aquí!</button>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="countdown">
+        <h2>Nuestro Gran Día</h2>
+        <p>Faltan solo horas para celebrar nuestro amor</p>
+        <div class="countdown-container">
+            <div class="countdown-item">
+                <div class="countdown-number" id="days">00</div>
+                <div class="countdown-label">Días</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">Horas</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">Minutos</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">Segundos</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+        <h2>Nuestra Historia de Amor</h2>
+        <p>Cada momento contigo es un tesoro</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">El Primer Día</div>
+                    <p>Cuando nuestros caminos se cruzaron por primera vez y supe que eras especial</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Nuestra Primera Cita</div>
+                    <p>Esos nervios, esas mariposas, ese momento mágico que nunca olvidaré</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Momentos Inolvidables</div>
+                    <p>Todos los viajes, risas, abrazos y promesas que hemos compartido</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Hoy</div>
+                    <p>Celebrando otro año más de amor incondicional</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">El Futuro</div>
+                    <p>Juntos escribiendo los mejores capítulos de nuestra historia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2>Nuestros Recuerdos</h2>
+        <p>Cada foto cuenta una historia de amor</p>
+        <div class="gallery-grid">
+            <div class="gallery-item photo-frame">
+                <div class="gallery-placeholder">💕</div>
+            </div>
+            <div class="gallery-item photo-frame">
+                <div class="gallery-placeholder">📸</div>
+            </div>
+            <div class="gallery-item photo-frame">
+                <div class="gallery-placeholder">💑</div>
+            </div>
+            <div class="gallery-item photo-frame">
+                <div class="gallery-placeholder">🌹</div>
+            </div>
+            <div class="gallery-item photo-frame">
+                <div class="gallery-placeholder">✨</div>
+            </div>
+            <div class="gallery-item photo-frame">
+                <div class="gallery-placeholder">💖</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="letter">
+        <h2>Una Carta Para Ti</h2>
+        <div class="letter-container">
+            <div class="letter-text">
+                <p>Mi amor,</p>
+                <p>Hoy celebramos otro año más juntos y no puedo evitar sonreír al pensar en todo lo que hemos vivido. Eres mi compañera, mi mejor amiga, mi todo.</p>
+                <p>Cada día a tu lado es un regalo que atesoro con todo mi corazón. Gracias por ser como eres, por amarme, por apoyarme y por hacerme la persona más feliz del mundo.</p>
+                <p>Este aniversario es solo uno más de muchos que vendrán. Te amo hoy, mañana y siempre.</p>
+                <p>Con todo mi amor,<br>Tu pareja 💕</p>
+            </div>
+        </div>
+
+        <div class="message-cards">
+            <div class="message-card">
+                <h3>💝 Razones por las que te amo</h3>
+                <p>Eres única, especial y haces mi vida mejor cada día</p>
+            </div>
+            <div class="message-card">
+                <h3>🌟 Mis momentos favoritos</h3>
+                <p>Cada instante contigo se convierte en un recuerdo preciado</p>
+            </div>
+            <div class="message-card">
+                <h3>💫 Promesas</h3>
+                <p>Siempre estaré a tu lado, en las buenas y en las malas</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secret Section -->
+    <section id="secret">
+        <h2>🔐 Secreto Especial</h2>
+        <p>Solo para ojos especiales... Ingresa la clave para descubrir algo único</p>
+        
+        <div id="lockSection">
+            <div class="secret-lock">🔒</div>
+            <input type="password" class="password-input" id="passwordInput" placeholder="Ingresa la clave secreta">
+            <br>
+            <button class="unlock-btn" onclick="checkPassword()">Desbloquear</button>
+            <p id="errorMsg" style="color: #ff6b6b; margin-top: 1rem; display: none;">❌ Clave incorrecta, intenta de nuevo</p>
+        </div>
+
+        <div class="secret-content" id="secretContent">
+            <div class="secret-lock">🔓</div>
+            <div class="surprise-message">¡Felicidades! Has desbloqueado el secreto 💎</div>
+            <div class="message-cards">
+                <div class="message-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h3 style="color: var(--gold);">🎁 Tu Regalo Especial</h3>
+                    <p>Este es nuestro código especial: <strong>140225</strong></p>
+                    <p>Guarda esta fecha en tu corazón forever</p>
+                    <p style="margin-top: 1rem; font-size: 1.2rem;">💕 Esta página fue creada con todo mi amor para ti 💕</p>
+                </div>
+            </div>
+            <div style="margin-top: 3rem;">
+                <p style="font-size: 1.5rem; color: var(--gold);">✨ Eres lo mejor que me ha pasado ✨</p>
+                <p style="font-size: 2rem; margin-top: 1rem;">💖 TE AMO 💖</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Hecho con ❤️ especialmente para ti</p>
+        <p>14 de Mayo, 2026 - Nuestro Aniversario</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Clave secreta: 140225 🔐</p>
+    </footer>
+
+    <!-- Music Player -->
+    <div class="music-player" onclick="toggleMusic()" title="Reproducir música">
+        <span class="music-note">🎵</span>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartsBg = document.getElementById('heartsBg');
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💞', '💘'];
+            
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heartsBg.appendChild(heart);
+            }
+        }
+
+        // Countdown Timer
+        function updateCountdown() {
+            const anniversaryDate = new Date('May 14, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = anniversaryDate - now;
+
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            } else {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+            }
+        }
+
+        // Check Password
+        function checkPassword() {
+            const password = document.getElementById('passwordInput').value;
+            const correctPassword = '140225';
+            
+            if (password === correctPassword) {
+                document.getElementById('lockSection').style.display = 'none';
+                document.getElementById('secretContent').classList.add('unlocked');
+                createConfetti();
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('errorMsg').style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Show Surprise
+        function showSurprise() {
+            createConfetti();
+            alert('💖 ¡Gracias por ser parte de mi vida! Cada momento contigo es especial. Sigue explorando la página para descubrir más sorpresas 💖');
+        }
+
+        // Create Confetti
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#ff8e8e', '#ffb6c1', '#ffd700', '#ff69b4', '#da70d6'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.zIndex = '9999';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+
+                const animation = confetti.animate([
+                    { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translateY(100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 2000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // Click Heart Effect
+        document.addEventListener('click', (e) => {
+            const heart = document.createElement('div');
+            heart.className = 'click-heart';
+            heart.textContent = '❤️';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 1000);
+        });
+
+        // Timeline Animation on Scroll
+        function animateTimeline() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            timelineItems.forEach(item => observer.observe(item));
+        }
+
+        // Toggle Music (placeholder)
+        let musicPlaying = false;
+        function toggleMusic() {
+            musicPlaying = !musicPlaying;
+            const note = document.querySelector('.music-note');
+            if (musicPlaying) {
+                note.textContent = '🎶';
+                // Aquí puedes agregar reproducción de música real si lo deseas
+                alert('🎵 Imagina nuestra canción favorita sonando... 🎵');
+            } else {
+                note.textContent = '🎵';
+            }
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            createHearts();
+            updateCountdown();
+            animateTimeline();
+            setInterval(updateCountdown, 1000);
+        });
+
+        // Allow Enter key to submit password
+        document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
