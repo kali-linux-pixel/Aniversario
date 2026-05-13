@@ -1,9 +1,1 @@
-```
-# Dependencies
-node_modules/
-
-# Environment
-.env
-.env.local
-*.env.*
-```
+(an empty response - no content to output)
